@@ -1,0 +1,352 @@
+/* --- DESIGN TOKENS --- */
+:root {
+    --bg: #0D0D1A;
+    --fg: #FFFFFF;
+    --muted: #2D1B4E;
+    
+    /* The 5 Accent Colors */
+    --accent-1: #FF3AF2; /* Magenta */
+    --accent-2: #00F5D4; /* Cyan */
+    --accent-3: #FFE600; /* Yellow */
+    --accent-4: #FF6B35; /* Orange */
+    --accent-5: #7B2FFF; /* Purple */
+
+    --font-heading: 'Unbounded', sans-serif;
+    --font-body: 'DM Sans', sans-serif;
+}
+
+/* Base Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--bg);
+    color: var(--fg);
+    font-family: var(--font-body);
+    overflow-x: hidden;
+    position: relative;
+}
+
+/* --- MAXIMALIST PATTERNS & SPACE VOID --- */
+.pattern-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    /* Dot grid + Checkerboard mix */
+    background-image: 
+        radial-gradient(circle, var(--accent-1) 1px, transparent 1px),
+        repeating-linear-gradient(45deg, transparent, transparent 10px, rgba(255, 230, 0, 0.05) 10px, rgba(255, 230, 0, 0.05) 20px);
+    background-size: 30px 30px, 100% 100%;
+    opacity: 0.15;
+    z-index: -2;
+    pointer-events: none;
+}
+
+#space-container, #shooting-stars-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    pointer-events: none;
+}
+
+/* --- TYPOGRAPHY SYSTEM --- */
+h1, h2, h3 {
+    font-family: var(--font-heading);
+    text-transform: uppercase;
+    line-height: 1;
+}
+
+.mega-title {
+    font-size: clamp(4rem, 12vw, 9rem);
+    font-weight: 900;
+    letter-spacing: -2px;
+    /* Mega Stack Shadow */
+    text-shadow: 4px 4px 0px var(--accent-5), 8px 8px 0px var(--accent-1), 12px 12px 0px var(--accent-2);
+    margin-bottom: 2rem;
+    z-index: 10;
+    position: relative;
+}
+
+.gradient-text {
+    background: linear-gradient(90deg, var(--accent-1), var(--accent-2), var(--accent-3), var(--accent-1));
+    background-size: 300% auto;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: gradient-shift 4s linear infinite;
+}
+
+.section-title {
+    font-size: clamp(3rem, 8vw, 6rem);
+    font-weight: 800;
+    text-shadow: 3px 3px 0px var(--accent-4), 6px 6px 0px var(--accent-1);
+    margin-bottom: 4rem;
+}
+
+/* --- LAYOUT & CONTAINERS --- */
+.portfolio-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 2rem;
+    position: relative;
+    z-index: 10;
+}
+
+.hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding-top: 10vh;
+}
+
+/* --- CARDS & ASYMMETRY --- */
+.hero-card {
+    background: rgba(45, 27, 78, 0.8);
+    backdrop-filter: blur(10px);
+    border: 4px solid var(--accent-3); /* Clashing yellow border */
+    border-radius: 24px;
+    padding: 3rem;
+    max-width: 700px;
+    /* Hard Stacked Shadow */
+    box-shadow: 8px 8px 0 var(--accent-1), 16px 16px 0 var(--accent-2);
+    transform: rotate(-1deg);
+    margin-bottom: 4rem;
+}
+
+.role {
+    font-size: 2rem;
+    color: var(--accent-2);
+    margin-bottom: 1rem;
+}
+
+.bio {
+    font-size: 1.25rem;
+    line-height: 1.6;
+    margin-bottom: 2rem;
+    font-weight: 500;
+}
+
+/* Bento Grid System */
+.bento-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 3rem;
+    padding-bottom: 10rem;
+}
+
+.project-card {
+    background: rgba(45, 27, 78, 0.9);
+    border: 4px solid;
+    border-radius: 24px;
+    padding: 2rem;
+    transition: all 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+
+.project-card:hover {
+    transform: scale(1.05) translateY(-10px) !important;
+    z-index: 20;
+}
+
+/* Deliberate Asymmetry */
+.tilt-right { transform: rotate(2deg); }
+.tilt-left { transform: rotate(-2deg); }
+.offset-down { margin-top: 3rem; }
+.offset-up { margin-top: -2rem; }
+
+/* Rotating Card Colors */
+.card-magenta { 
+    border-color: var(--accent-2); 
+    box-shadow: 8px 8px 0 var(--accent-3), 16px 16px 0 var(--accent-1); 
+}
+.card-cyan { 
+    border-color: var(--accent-1); 
+    box-shadow: 8px 8px 0 var(--accent-4), 16px 16px 0 var(--accent-2); 
+}
+.card-yellow { 
+    border-color: var(--accent-5); 
+    box-shadow: 8px 8px 0 var(--accent-1), 16px 16px 0 var(--accent-3); 
+}
+.card-orange { 
+    border-color: var(--accent-3); 
+    box-shadow: 8px 8px 0 var(--accent-5), 16px 16px 0 var(--accent-4); 
+}
+
+.card-header {
+    border-bottom: 4px dashed;
+    padding-bottom: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.card-header h3 {
+    font-size: 1.8rem;
+    text-shadow: 2px 2px 0px var(--bg);
+}
+
+.border-cyan { border-color: var(--accent-2); }
+.border-orange { border-color: var(--accent-4); }
+.border-purple { border-color: var(--accent-5); }
+.border-magenta { border-color: var(--accent-1); }
+
+/* --- BUTTONS & TAGS --- */
+.dopamine-btn {
+    display: inline-block;
+    background: linear-gradient(90deg, var(--accent-1), var(--accent-5), var(--accent-2));
+    background-size: 200% auto;
+    border: 4px solid var(--accent-3);
+    color: var(--fg);
+    font-family: var(--font-heading);
+    font-weight: 900;
+    font-size: 1.2rem;
+    padding: 1rem 2.5rem;
+    border-radius: 9999px;
+    text-decoration: none;
+    text-transform: uppercase;
+    box-shadow: 0 0 20px rgba(255, 58, 242, 0.5), 8px 8px 0 var(--accent-4);
+    transition: all 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    cursor: pointer;
+}
+
+.dopamine-btn:hover {
+    transform: scale(1.1) rotate(-2deg);
+    background-position: right center;
+    box-shadow: 0 0 40px rgba(0, 245, 212, 0.6), 12px 12px 0 var(--accent-3);
+}
+
+.ghost-btn {
+    display: inline-block;
+    font-family: var(--font-heading);
+    font-weight: 700;
+    text-transform: uppercase;
+    text-decoration: underline;
+    text-decoration-thickness: 3px;
+    text-underline-offset: 6px;
+    transition: all 0.2s;
+}
+
+.ghost-btn:hover {
+    transform: scale(1.05) translateX(10px);
+}
+
+.tech-stack {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-bottom: 2rem;
+}
+
+.tag {
+    font-family: var(--font-heading);
+    font-weight: 700;
+    font-size: 0.9rem;
+    padding: 0.5rem 1rem;
+    border: 2px solid;
+    border-radius: 12px;
+    background: rgba(13, 13, 26, 0.5);
+}
+.tag-magenta { border-color: var(--accent-1); color: var(--accent-1); }
+.tag-cyan { border-color: var(--accent-2); color: var(--accent-2); }
+.tag-yellow { border-color: var(--accent-3); color: var(--accent-3); }
+.tag-orange { border-color: var(--accent-4); color: var(--accent-4); }
+
+.text-magenta { color: var(--accent-1); }
+.text-cyan { color: var(--accent-2); }
+.text-yellow { color: var(--accent-3); }
+
+/* --- FOOTER --- */
+footer {
+    padding: 4rem 2rem;
+    text-align: center;
+    display: flex;
+    justify-content: center;
+}
+
+.footer-card {
+    background: var(--accent-5);
+    border: 4px solid var(--accent-2);
+    border-radius: 24px;
+    padding: 4rem 2rem;
+    width: 100%;
+    max-width: 1000px;
+    box-shadow: 12px 12px 0 var(--accent-1), 24px 24px 0 var(--accent-3);
+}
+
+.footer-title {
+    font-size: clamp(2rem, 5vw, 4rem);
+    margin-bottom: 2rem;
+    text-shadow: 4px 4px 0px var(--bg);
+}
+
+.social-btn {
+    background: var(--bg);
+    border-color: var(--accent-1);
+    box-shadow: 8px 8px 0 var(--accent-3);
+    margin-bottom: 3rem;
+}
+
+.copyright {
+    font-family: var(--font-heading);
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+/* --- ANIMATIONS & DECORATIONS --- */
+.floating-shape {
+    position: absolute;
+    font-size: 4rem;
+    z-index: 5;
+    pointer-events: none;
+}
+.shape-1 { top: 15%; right: 10%; color: var(--accent-3); animation: float 6s infinite; }
+.shape-2 { top: 40%; left: 5%; animation: float-reverse 5s infinite; }
+.shape-3 { top: 70%; right: 15%; animation: spin-slow 20s linear infinite; }
+
+@keyframes float {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-20px) rotate(15deg); }
+}
+
+@keyframes float-reverse {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(20px) rotate(-15deg); }
+}
+
+@keyframes spin-slow {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+@keyframes gradient-shift {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* Shooting Star Neon Trail */
+.shooting-star {
+    position: absolute;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    animation: shoot 1.2s linear forwards;
+    opacity: 0;
+    z-index: -1;
+}
+
+.shooting-star::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 150px;
+    height: 3px;
+    left: 100%;
+}
+
